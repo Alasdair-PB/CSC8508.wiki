@@ -1,0 +1,2 @@
+# Project Documentation
+This page is where you can find documentation about each module in our solution and advice on how best to use them. Pages should be updated after a PR has been successfully merged.
