@@ -1,7 +1,13 @@
 # Overview
 
-The component system allows 
+## Description
+`GameObject` stores IComponents* that can be accessed and iterated over with custom IComponent logic. Components can be disabled and enabled allowing for systems to be switched on and off without object destruction or creation. The component system allows features to be modularized such that data and logic can be re-used. GameObjects can have multiple copies of a single IComponent if needed. This can be particularly useful for IComponents like BoundsComponents where an object may need multiple Colliders for Triggers, Physics and to cover of the full bounds of complex Mesh Structures. Using IComponents additionally allows for the implmention of INetworkComponent a iterface that allows IComponents to define Read, Write, Update in addition to other methods to implement netcoded functionality without needing to touch netcode systems. Please see the 'INetworkComponent' documentation for full details. 
 
+## Performance gains 
+Components are handled by the `ComponentManager`. This static system can iterate quickly over IComponents by type T where IComponents of type T are stored together in memory. Please see the 'ComponentManager' documentation for full details. 
+
+## Future Developments
+In the future this feature will be expanded to allow for serialized fields and compatibility with prefabs. 
 
 # Example code
 ## Example 1: Basic components
@@ -29,8 +35,6 @@ The component system allows
 ```
 ```
 In this sample code we create a new Component inheriting the IComponent interface. This Component is then attatched to the GameObject: floor. Physics components are iterated automatically using the Physics System so in the next example we'll look at updating and accessing Components with constructors. 
-
-ipsum 
 
 ## Example 2: Constructors & Virtual Functions
 
