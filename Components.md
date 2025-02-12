@@ -123,7 +123,7 @@ In this sample we make use of the virtual functions available in IComponents. On
 ### Access Functions
 
 #### `GetGameObject()`
-**Description:** Gets the owning GameObject of this Component
+**Description:** Gets the owning GameObject of this Component.
 
 **Returns:**
 - *GameObject**: A pointer to the owning GameObject of this Component
