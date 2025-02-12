@@ -7,7 +7,7 @@
 Components are handled by the `ComponentManager`. This static system can iterate quickly over IComponents by type T where IComponents of type T are stored together in memory. Please see the `ComponentManager` documentation for full details. 
 
 ## Future Developments
-In the future this feature will be expanded to allow for serialized fields and compatibility with prefabs. 
+In the future this `IComponent` will be expanded to allow for `SerializedFields` and compatibility with the `Prefab` system. Please see the documentation for `SerializedFields` and `Prefab` to learn more. 
 
 # Example code
 ## Example 1: Basic components
