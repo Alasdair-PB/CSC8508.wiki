@@ -96,6 +96,7 @@ In this sample we make use of the virtual functions available in IComponents. On
 
 #### `OnAwake()`
 **Description:** Invoked after the object and components have been instantiated.
+
 ---
 
 #### `Update()`
@@ -114,10 +115,12 @@ In this sample we make use of the virtual functions available in IComponents. On
 
 #### `OnEnable()`
 **Description:** Invoked when the Component or owning GameObject is enabled.
+
 ---
 
 #### `OnDisable()`
 **Description:** Invoked when the Component or owning GameObject is disabled.
+
 ---
 
 ### Access Functions
