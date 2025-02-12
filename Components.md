@@ -85,7 +85,6 @@ ipsum
 		}
 
 		MyComponent* component = nullptr;
-
 	};
 ```
 In this sample we make use of the virtual functions available in IComponents. OnAwake is called when the Component is initilized while Update is called every frame. To add a component with a Constructor simply add the paramters when calling AddComponent<T>(p1, ...); Please note although GameObject* must be written when declaring the constructor in your Component file this parameter is not needed to call the function, it is instead added automatically by the GameObject itself. 
