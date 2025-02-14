@@ -18,4 +18,42 @@ Note: You will need the AudioEngine branch or main once the Audio Engine has suc
 The Audio Engine is fairly basic in purpose. It acts as the interface with the FMOD API, and is mainly interacted with by the Audio Components.
 The Engine is a singleton class meaning each audio component can automatically reference it and can easily be instantiated at game start.
 
-**You will rarely interact with this class.**
+**Note: You will rarely interact with this class.**
+
+# Audio Object Class
+
+The base class all audio components derive from. It derives from IComponent itself. 
+
+Contains:
+* Reference to the game objects transform
+* Reference to the singleton Audio Engine
+* Position vector of the object stored as a proprietary FMOD_VECTOR
+* Velocity vector of the object stored as a proprietary FMOD_VECTOR
+* Debug bool to display information on screen such as the FMOD_VECTOR(s)
+* static method to convert <vector> to FMOD_VECTOR
+
+**Note: You will rarely interact with this class**
+
+# Source Component Class
+
+Component all objects outputting sound will need.
+
+Contains:
+* Reference to the objects playback channel (aka audio track)
+* Reference to the FMOD sound object
+> Contains information regarding the audio file to use, the channel group, the playback state, and the playback channel
+* Audio Source Directory which is hard coded at instantiation
+* Volume float to control individual object loudness (Will be multiplied by global volume)
+* Methods to Load, Play and Stop sounds
+* Virtual update method to update the Position and Velocity vectors of the component and show debug information with each game tick
+
+# Listener Component Class
+
+Component all listening objects (players) will need.
+
+Contains:
+* Additional FMOD_VECTOR(s) for forward and up directions
+* Listener index (this will always be 0) as each instance of the game will only have 1 listener(the player)
+> Multiple listeners would be required for split-screen games where one game instance can have multiple listeners
+* Virtual update method to update the Position, Velocity Forward & Up vectors of the component and show debug information with each game tick
+
