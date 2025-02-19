@@ -31,9 +31,7 @@ In the future `IComponent` will be expanded to allow for `SerializedFields` and 
 	GameObject* floor = new GameObject();
 	PhysicsComponent* phys = floor->AddComponent<PhysicsComponent>();
 ```
-**GameInstantiations.cpp**
-```
-```
+
 In this sample code we create a new Component inheriting the `IComponent` interface. This Component is then attatched to the `GameObject` floor. The `PhysicsComponent` is iterated by using the Physics System so in the next example we'll look at updating and accessing Components with constructors. 
 
 ## Example 2: Constructors & Virtual Functions
