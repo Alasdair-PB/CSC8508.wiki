@@ -1,1 +1,1 @@
-test footer
+CSC8508 Team Project about page
