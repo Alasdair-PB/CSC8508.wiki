@@ -64,13 +64,13 @@ In this sample code we iterate through all `IComponent`s that derive from `INetw
 
 ---
 #### `OperateOnBufferContentsDynamicType(std::function<void(T*)> func)`
-**Description:** Executes `func` on all `IComponent`s derived from type `T`. Please note this is the least optimal way to execute 'func' on `IComponent`s. `OperateOnBufferContentsDynamicType` iterates over every `IComponent` and checks if they derived from type `T`.  This should only be used for very niche scenarios where `T` must include all derived types where the derived types are unknown to the compiler. In all other use cases use `OperateOnBufferContentsAs` or specific methods like `OperateOnAllINetworkDeltaComponentBufferOperators` to target a specific derived type that make full use of the `IComponent` buffers.
+**Description:** Executes `func` on all `IComponent` derived from type `T`. Please note this is the least optimal way to execute 'func' on `IComponent`s. `OperateOnBufferContentsDynamicType` iterates over every `IComponent` and checks if they are derived from type `T`.  This should only be used for very niche scenarios where `T` must include all derived types where the derived types are unknown to the compiler. In all other use cases use `OperateOnBufferContentsAs` or specific methods like `OperateOnAllINetworkDeltaComponentBufferOperators` to target a specific derived type that make full use of the `IComponent` buffers.
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
 **Parameters:**
 - `func` (*function<void(T*)>*): the function that operates on each component in the buffer of type `T`.
 
----
+— 
 #### `OperateOnAllIComponentBufferOperators(std::function<void(IComponent*)> func)`
 **Description:** Executes `func` on all `IComponent`s derived from `IComponent`
 **TParameters**
@@ -94,12 +94,13 @@ In this sample code we iterate through all `IComponent`s that derive from `INetw
 
 ---
 #### `AddComponent(Args&&... args)`
-**Description:** Adds a component to the ComponentManager. Please note this only required to be called in `GameObject.h`. Anyone not working on this file should not need to use this function. 
+**Description:** Adds a component to the ComponentManager. Please note this is only required to be called in `GameObject.h`. Anyone not working on this file should not need to use this function. 
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
 - `Args` (*typename...*): The parameter pack for arguments passed to the constructor of `T`. Args is part of the template definition but does not need to be explicitly specified in the function call. See parameters below for how `Args` is defined on call. 
 **Parameters:**
-- `args` (*Args&&...*): the arguments for the constructor needed to create IComponent of type `T`. This will need to include `GameObject*`- a pointers to the GameObject the component is attached to. 
+- `args` (*Args&&...*): the arguments for the constructor needed to create a IComponent of type `T`. This will need to include `GameObject*`- a pointer to the GameObject the component is attached to. 
 **Returns**
 - *T**: a pointer to the created IComponent
 ---
+
