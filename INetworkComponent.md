@@ -71,17 +71,20 @@ In this sample code we define new a packet struct, `InputAxisPacket`, derived fr
 **Returns**
 - `int`: the network Id of the owning `GameObject`
 
----#### `int GetComponentID()`
+---
+#### `int GetComponentID()`
 **Description:** Returns the network Id of this Component.
 **Returns**
 - `int`:  the network Id of this Component.
 
----#### `int GetOwnerID()`
+---
+#### `int GetOwnerID()`
 **Description:** Returns the network Id of the client that Owns this object.
 **Returns**
 - `int`: the network Id of the client that Owns this object.
 
----#### `bool IsOwner()`
+---
+#### `bool IsOwner()`
 **Description:** Checks if the current client owns this `IComponent`.
 **Returns**
 - `bool`: returns `true` if the network Id of the Owner of this `IComponent` and the current client's network Id match. otherwise returns `false`.
