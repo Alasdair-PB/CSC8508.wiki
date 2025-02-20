@@ -1,7 +1,7 @@
 # Overview
 
 ## Description
-`GameObject` stores a vector of its `IComponent*` components that can be accessed and iterated over with custom Component logic. Components can be disabled and enabled allowing for systems to be switched on and off without object destruction or creation. The component system allows features to be modularized such that data and logic can be re-used. A `GameObject` can have multiple copies of a single `IComponent` if needed. This can be particularly useful for IComponents like the 'BoundsComponent' where an object may need multiple Colliders for Triggers, Physics and to cover of the full bounds of complex Mesh Structures. Using `IComponent` can allow for the implementaion of `INetworkComponent` a iterface that allows a `IComponent` to define Read, Write, Update in addition to other methods to implement netcoded functionality without needing to touch the netcode systems. Please see the `INetworkComponent` documentation for full details. 
+`GameObject` stores a vector of its `IComponent*` components that can be accessed and iterated over with custom Component logic. Components can be disabled and enabled allowing for systems to be switched on and off without object destruction or creation. The component system allows features to be modularized such that data and logic can be reused. A `GameObject` can have multiple copies of a single `IComponent` if needed. This can be particularly useful for IComponents like the 'BoundsComponent' where an object may need multiple Colliders for Triggers, Physics and to cover the full bounds of complex Mesh Structures. Using `IComponent` can allow for the implementation of `INetworkComponent` a interface that allows a `IComponent` to define Read, Write, Update in addition to other methods to implement netcode functionality without needing to touch the netcode systems. Please see the `INetworkComponent` documentation for full details. 
 
 ## Performance gains 
 Components are handled by the `ComponentManager`. This static system can iterate quickly over all IComponents by type `T` where IComponents of type `T` are stored together in memory. Please see the `ComponentManager` documentation for full details. 
@@ -32,7 +32,7 @@ In the future `IComponent` will be expanded to allow for `SerializedFields` and 
 	PhysicsComponent* phys = floor->AddComponent<PhysicsComponent>();
 ```
 
-In this sample code we create a new Component inheriting the `IComponent` interface. This Component is then attatched to the `GameObject` floor. The `PhysicsComponent` is iterated by using the Physics System so in the next example we'll look at updating and accessing Components with constructors. 
+In this sample code we create a new Component inheriting the `IComponent` interface. This Component is then attached to the `GameObject` floor. The `PhysicsComponent` is iterated by using the Physics System so in the next example we'll look at updating and accessing Components with constructors. 
 
 ## Example 2: Constructors & Virtual Functions
 
@@ -89,7 +89,7 @@ In this sample code we create a new Component inheriting the `IComponent` interf
 		MyComponent* component = nullptr;
 	};
 ```
-In this sample we make use of the virtual functions available in `IComponent`. `OnAwake` is called when the Component is initilized while `Update` is called every frame. Please not an `IComponent`that is disabled will not have its `Update` function called. To add a component with a Constructor simply add the paramters when calling `AddComponent<T>(p1, ...);` Please note although `GameObject*` must be written when declaring the constructor in your Component file this parameter is not needed to call the function, it is instead added automatically by the `GameObject` itself. 
+In this sample we make use of the virtual functions available in `IComponent`. `OnAwake` is called when the Component is initialised while `Update` is called every frame. Please not an `IComponent`that is disabled will not have its `Update` function called. To add a component with a Constructor simply add the parameters when calling `AddComponent<T>(p1, ...);` Please note although `GameObject*` must be written when declaring the constructor in your Component file this parameter is not needed to call the function, it is instead added automatically by the `GameObject` itself. 
 
 Finally we can see both `TryGetComponent<T>()` and `GetGameObject()` in use. `TryGetComponent` will return `nullptr` if a component of type `T` is not found on the `GameObject` otherwise it returns the first Component of type `T` added to the object. `GetGameObject` meanwhile returns a pointer to the owning `GameObject`. 
 
