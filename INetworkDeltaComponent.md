@@ -20,19 +20,13 @@ virtual std::unordered_set<std::type_index>& GetDerivedTypes() const override {
 vector<GamePacket*> WriteDeltaPacket(bool* deltaFrame, int stateID) override 
 { 
 	vector<GamePacket*> packets;
-
 	DeltaPacket* dp = new DeltaPacket();
 	TransformNetworkState state;
-
-	if (!GetNetworkState(stateID, &state))
-		return packets;
+	if (!GetNetworkState(stateID, &state)) return packets;
 	...
 	dp->pos[0] = (char)currentPos.x;
-	dp->pos[1] = (char)currentPos.y;
-	dp->pos[2] = (char)currentPos.z;
 	...
 	dp->fullID = stateID;
-
 	SetPacketOwnership(dp);
 	packets.push_back(dp);
 	return packets;
@@ -55,9 +49,7 @@ bool ReadDeltaPacket(IDeltaNetworkPacket& idp) override
 	TransformNetworkState* lastTransformFullState = static_cast<TransformNetworkState*>(lastFullState);
 	Vector3 fullPos = lastTransformFullState->position; 
 	...
-	if (!lastTransformFullState)
-		return false;
-
+	if (!lastTransformFullState) return false;
 	fullPos.x += p.pos[0];
 	...
 	GetGameObject().GetTransform().SetPosition(fullPos);
@@ -68,13 +60,11 @@ bool ReadDeltaPacket(IDeltaNetworkPacket& idp) override
 bool ReadFullPacket(IFullNetworkPacket& ifp) override
 {
 	FullPacket p = ((FullPacket&) ifp);
-	if (p.fullState.stateID < lastFullState->stateID)
-		return false;
+	if (p.fullState.stateID < lastFullState->stateID) return false;
 	((TransformNetworkState*)lastFullState)->orientation = p.fullState.orientation;
 	...
 	TransformNetworkState* lastTransformFullState = static_cast<TransformNetworkState*>(lastFullState);
-	if (!lastTransformFullState)
-		return false;
+	if (!lastTransformFullState) return false;
 	myObject.GetTransform().SetPosition(lastTransformFullState->position);
 	...
 	stateHistory.emplace_back(lastFullState);
