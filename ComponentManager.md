@@ -6,27 +6,25 @@ Components are handled by the `ComponentManager`. This static system can iterate
 # Example code
 ## Example 1: Basic components
 
-**PhysicsComponent.h**
+**PhysicsSystem.cpp**
 ```
-	class PhysicsComponent : public IComponent
-	{
-	
-	};
+void PhysicsSystem::ClearForces() {
+	ComponentManager::OperateOnBufferContents<PhysicsComponent>(
+		[](PhysicsComponent* o) {
+			if (o->GetPhysicsObject())
+				o->GetPhysicsObject()->ClearForces();
+		}
+	);
 }
 ```
-**GameInstantiations.cpp**
-```
-	GameObject* floor = new GameObject();
-	PhysicsComponent* phys = floor->AddComponent<PhysicsComponent>();
-```
 
-In this sample code we create a new Component inheriting the `IComponent` interface. This Component is then attached to the `GameObject` floor. The `PhysicsComponent` is iterated by using the Physics System so in the next example we'll look at updating and accessing Components with constructors. 
+In this sample code we iterate through all `IComponent`s of type `PhysicsComponent` and execute the function passed within {} using o as 'PhysicsComponent*'
 
 ## Methods
 ### Operator Functions
 
 #### `OperateOnBufferContents<T>(function<void(T*)> func)`
-**Description:** Gets the owning GameObject of this Component.
+**Description:** Executes `func` on all `IComponent`s of types `T`.  
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
 **Parameters:**
@@ -35,15 +33,17 @@ In this sample code we create a new Component inheriting the `IComponent` interf
 ---
 
 #### `OperateOnBufferContentsAs(std::function<void(T*)> func)`
-**Description:** Gets the owning GameObject of this Component.
+**Description:** Executes `func` on all `IComponent`s of types `Types` that derived from type `T` as type `T`. `OperateOnBufferContentsAs` exists to allow base classes to call `func` on multiple derived classes casted as the base class.  
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
+- `Types` (*typename...*): the component types. Each type in `Types` must derive from `IComponent` to compile and must be derived from type `T`
+
 **Parameters:**
-- `func` (*function<void(T*)>*): the function that operates on each component in the buffer of type `T`.
+- `func` (*function<void(T*)>*): the function that operates on each component in the buffer of each type provided in `Types`.
 
 ---
 #### `OperateOnBufferContentsDynamicType(std::function<void(T*)> func)`
-**Description:** Gets the owning GameObject of this Component.
+**Description:** Executes `func` on all `IComponent`s derived from type `T`. Please note this is the least optimal way to execute 'func' on `IComponent`s. `OperateOnBufferContentsDynamicType` iterates over every `IComponent` and checks if they derived from type `T`.  This should only be used for very niche scenarios where `T` must include all derived types where the derived types are unknown to the compiler. In all other use cases use `OperateOnBufferContentsAs` or specific methods like `OperateOnAllINetworkDeltaComponentBufferOperators` to target a specific derived type that make full use of the `IComponent` buffers.
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
 **Parameters:**
@@ -51,7 +51,7 @@ In this sample code we create a new Component inheriting the `IComponent` interf
 
 ---
 #### `OperateOnAllIComponentBufferOperators(std::function<void(IComponent*)> func)`
-**Description:** Gets the owning GameObject of this Component.
+**Description:** Executes `func` on all `IComponent`s derived from `IComponent`
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
 **Parameters:**
@@ -59,16 +59,26 @@ In this sample code we create a new Component inheriting the `IComponent` interf
 
 ---
 #### `OperateOnAllINetworkComponentBufferOperators(std::function<void(IComponent*)> func)`
-**Description:** Gets the owning GameObject of this Component.
+**Description:** Executes `func` on all `IComponent`s derived from the `INetworkComponent` interface
+**TParameters**
+- `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
 **Parameters:**
 - `func` (*function<void(IComponent*)>*): the function that operates on each component in the buffer of type `IComponent`.
 
 ---
-#### `OperateOnBufferContentsDynamicType(std::function<void(T*)> func)`
-**Description:** Gets the owning GameObject of this Component.
+#### `OperateOnAllINetworkDeltaComponentBufferOperators(std::function<void(IComponent*)> func)`
+**Description:** Executes `func` on all `IComponent`s derived from the `INetworkDeltaComponent` interface
+**Parameters:**
+- `func` (*function<void(IComponent*)>*): the function that operates on each component in the buffer of type `IComponent`.
+
+---
+#### `AddComponent(Args&&... args)`
+**Description:** Adds a component to the ComponentManager. Please note this only required to be called in `GameObject.h`. Anyone not working on this file should not need to use this function. 
 **TParameters**
 - `T` (*typename*): the component type. `T` must derive from `IComponent` to compile 
+- `Args` (*typename...*): The parameter pack for arguments passed to the constructor of `T`. Args is part of the template definition but does not need to be explicitly specified in the function call. See parameters below for how `Args` is defined on call. 
 **Parameters:**
-- `func` (*function<void(T*)>*): the function that operates on each component in the buffer of type `T`.
-
+- `args` (*Args&&...*): the arguments for the constructor needed to create IComponent of type `T`. This will need to include `GameObject*`- a pointers to the GameObject the component is attached to. 
+**Returns**
+- *T**: a pointer to the created IComponent
 ---
