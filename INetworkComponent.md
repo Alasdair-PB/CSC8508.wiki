@@ -62,9 +62,29 @@ In this sample code we define new a packet struct, `InputAxisPacket`, derived fr
 **Description:** Read Events Packets that correspond to this `IComponent`s Id. Override this function to add custom packet handling for a `IComponent`.
 **Parameters:**
 - `p` (*INetworkPacket&*): the network packet to read. 
-
 **Returns**
-- `bool`: returns true if the packets has been successfully read otherwise returns false. 
+- `bool`: returns `true` if the packets has been successfully read otherwise returns `false`. 
+
+---
+#### `int GetObjectID()`
+**Description:** Returns the network Id of the `GameObject` that owns/has this `IComponent`.
+**Returns**
+- `int`: the network Id of the owning `GameObject`
+
+---#### `int GetComponentID()`
+**Description:** Returns the network Id of this Component.
+**Returns**
+- `int`:  the network Id of this Component.
+
+---#### `int GetOwnerID()`
+**Description:** Returns the network Id of the client that Owns this object.
+**Returns**
+- `int`: the network Id of the client that Owns this object.
+
+---#### `bool IsOwner()`
+**Description:** Checks if the current client owns this `IComponent`.
+**Returns**
+- `bool`: returns `true` if the network Id of the Owner of this `IComponent` and the current client's network Id match. otherwise returns `false`.
 
 ---
 
