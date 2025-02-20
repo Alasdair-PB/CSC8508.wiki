@@ -1,10 +1,10 @@
 # Overview
 
 ## Description
-Components are handled by the `ComponentManager`. This static system can iterate quickly over all IComponents by type `T` where IComponents of type `T` are stored together in memory. 
+Components are handled by the `ComponentManager`. This static system can iterate quickly over all `IComponent`s by type `T` where `IComponent`s of type `T` are stored together in memory. To make operating over `IComponent`s easy, multiple methods are provided in the `ComponentManager` that be accessed from anywhere by using  `ComponentManager::MethodName`. 
 
 # Example code
-## Example 1: Basic components
+## Example 1: Operating on all `IComponent`s of type `T`
 
 **PhysicsSystem.cpp**
 ```
@@ -18,7 +18,28 @@ void PhysicsSystem::ClearForces() {
 }
 ```
 
-In this sample code we iterate through all `IComponent`s of type `PhysicsComponent` and execute the function passed within {} using o as 'PhysicsComponent*'
+In this sample code we iterate through all `IComponent`s of type `PhysicsComponent` and execute the lambda function '[](PhysicsComponent* o) {
+if (o->GetPhysicsObject())o->GetPhysicsObject()->ClearForces();}'. The type `T`, in this sample code `PhysicsComponent`, must match in both the lambda and template parts of the code. Please note `break;` and `continue;` statements are not accessible to skip items.
+
+## Example 2: Operating on all `IComponent`s that derive from `INetworkComponent`
+
+**NetworkedGame.cpp**
+```
+INetworkPacket* p = (INetworkPacket*) payload;
+ComponentManager::OperateOnAllINetworkComponentBufferOperators(
+	[&](IComponent* ic) {	
+		INetworkComponent* c = dynamic_cast<INetworkComponent*>(ic);
+		if (p->componentID == (c->GetComponentID())) 
+		{
+			c->ReadEventPacket(*p);
+			if (thisServer)
+				SendToAllOtherClients(payload, p->ownerID);
+		}
+	});
+}
+```
+
+In this sample code we iterate through all `IComponent`s that derive from `INetworkComponent`. `OperateOnAllINetworkComponentBufferOperators` operates on `IComponent`s as `IComponent`s so `dynamic_cast` is used to operate on them as `INetworkComponent`s in this code sample to create data packets for clients. 
 
 ## Methods
 ### Operator Functions
