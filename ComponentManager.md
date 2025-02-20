@@ -1,7 +1,7 @@
 # Overview
 
 ## Description
-Components are handled by the `ComponentManager`. This static system can iterate quickly over all `IComponent`s by type `T` where `IComponent`s of type `T` are stored together in memory. To make operating over `IComponent`s easy, multiple methods are provided in the `ComponentManager` that be accessed from anywhere by using  `ComponentManager::MethodName`. 
+Components are handled by the `ComponentManager`. This static system can iterate quickly over all `IComponent`s by type `T` where `IComponent`s of type `T` are stored together in memory. To make operating over `IComponent`s easy, multiple methods are provided in the `ComponentManager` that can be accessed from anywhere by using  `ComponentManager::MethodName`. 
 
 # Example code
 ## Example 1: Operating on all `IComponent`s of type `T`
