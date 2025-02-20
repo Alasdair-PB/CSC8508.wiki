@@ -6,40 +6,135 @@
 # Example code
 ## Example 1: Sending & reading Event packets
 
-**xyz.h**
+**TransformNetworkComponent.h**
 ```
+virtual std::unordered_set<std::type_index>& GetDerivedTypes() const override {
+	static std::unordered_set<std::type_index> types = {
+		std::type_index(typeid(IComponent)),				
+		std::type_index(typeid(INetworkComponent)),
+		std::type_index(typeid(INetworkDeltaComponent))
+	};
+	return types;
+}
 
+vector<GamePacket*> WriteDeltaPacket(bool* deltaFrame, int stateID) override 
+{ 
+	vector<GamePacket*> packets;
+
+	DeltaPacket* dp = new DeltaPacket();
+	TransformNetworkState state;
+
+	if (!GetNetworkState(stateID, &state))
+		return packets;
+	...
+	dp->pos[0] = (char)currentPos.x;
+	dp->pos[1] = (char)currentPos.y;
+	dp->pos[2] = (char)currentPos.z;
+	...
+	dp->fullID = stateID;
+
+	SetPacketOwnership(dp);
+	packets.push_back(dp);
+	return packets;
+}
+
+vector<GamePacket*> WriteFullPacket() override
+{ 
+	vector<GamePacket*> packets;
+	FullPacket* fp = new FullPacket();
+	fp->fullState.position = myObject.GetTransform().GetPosition();
+	...
+	SetPacketOwnership(fp);
+	packets.push_back(fp);
+	return packets;
+}
+
+bool ReadDeltaPacket(IDeltaNetworkPacket& idp) override 
+{
+	DeltaPacket p = ((DeltaPacket&)idp);
+	TransformNetworkState* lastTransformFullState = static_cast<TransformNetworkState*>(lastFullState);
+	Vector3 fullPos = lastTransformFullState->position; 
+	...
+	if (!lastTransformFullState)
+		return false;
+
+	fullPos.x += p.pos[0];
+	...
+	GetGameObject().GetTransform().SetPosition(fullPos);
+	...
+	return true;
+}
+
+bool ReadFullPacket(IFullNetworkPacket& ifp) override
+{
+	FullPacket p = ((FullPacket&) ifp);
+	if (p.fullState.stateID < lastFullState->stateID)
+		return false;
+	((TransformNetworkState*)lastFullState)->orientation = p.fullState.orientation;
+	...
+	TransformNetworkState* lastTransformFullState = static_cast<TransformNetworkState*>(lastFullState);
+	if (!lastTransformFullState)
+		return false;
+	myObject.GetTransform().SetPosition(lastTransformFullState->position);
+	...
+	stateHistory.emplace_back(lastFullState);
+	return true;
+}
+
+class TransformNetworkState : public INetworkState { public:
+	TransformNetworkState(): position(0,0,0), orientation(0.0,0.0,0.0,0.0) {}
+	~TransformNetworkState() = default; Vector3 position; Quaternion orientation;
+};
+
+struct FullPacket : public IFullNetworkPacket {
+	TransformNetworkState fullState;
+	FullPacket() { type = Full_State; size = sizeof(FullPacket) - sizeof(GamePacket);}
+};
+
+struct DeltaPacket : public IDeltaNetworkPacket {
+	char	pos[3];
+	char	orientation[4];
+	DeltaPacket() { type = Delta_State; size = sizeof(DeltaPacket) - sizeof(GamePacket);}
+};
 ```
 
 In this sample code we 
+
 ## Methods
 ### Operator Functions
 
 #### `bool ReadDeltaPacket(IDeltaNetworkPacket& p)`
-**Description:** Read Events Packets that correspond to this `IComponent`s Id. Override this function to add custom packet handling for a `IComponent`.
+**Description:** Read Delta Packets that correspond to this `IComponent`s Id. Override this function to add custom packet handling for a `IComponent`.
 **Parameters:**
 - `p` (*INetworkPacket&*): the network packet to read. 
+
 **Returns**
 - `bool`: returns `true` if the packets has been successfully read otherwise returns `false`. 
 
 ---
 #### `bool  ReadFullPacket(IFullNetworkPacket& p)`
-**Description:** Read Events Packets that correspond to this `IComponent`s Id. Override this function to add custom packet handling for a `IComponent`.
+**Description:** Read Full Packets that correspond to this `IComponent`s Id. Override this function to add custom packet handling for a `IComponent`.
 **Parameters:**
 - `p` (*INetworkPacket&*): the network packet to read. 
+
 **Returns**
 - `bool`: returns `true` if the packets has been successfully read otherwise returns `false`. 
 
 ---
-#### `vector<GamePacket*> WriteDeltaPacket(bool* deltaFrame, int stateID)`
-**Description:** Returns the network Id of the `GameObject` that owns/has this `IComponent`.
-**Returns**
-- `int`: the network Id of the owning `GameObject`
+#### `vector<GamePacket*> WriteFullPacket()`
+**Description:** Writes the Full Packets to communicate Full Changes over the network. Override this function to add custom packet writing for a `IComponent`.
 
+**Returns**
+- `vector<GamePacket*>`: a list of `GamePackets` to send over the network.
 ---
 #### `vector<GamePacket*> WriteDeltaPacket(bool* deltaFrame, int stateID)`
-**Description:** Returns the network Id of this Component.
+**Description:** Writes the Delt aPackets to communicate Delta Changes over the network. Override this function to add custom packet writing for a `IComponent`.
+
+**Parameters:**
+- `stateID` (*int*): the state Id of the packet to write. Used to compare against state History. 
+- `deltaFrame` (*bool* deltaFrame*): a pointer to the deltaFrame bool to tell the `INetworkDeltaComponent` interface whether the `Delta` packet creation has succeeded. 
+
 **Returns**
-- `int`:  the network Id of this Component.
+- `vector<GamePacket*>`: a list of `GamePackets` to send over the network.
 
 ---
