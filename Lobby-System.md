@@ -6,7 +6,7 @@ Guide on how to install EOS with the Third Party directory of the project.
 3. Create file in 'ThirdParty' folder called 'EOS'
 4. Extract the contents of the downloaded folder into this 'EOS' folder
 
-The installation should look like '..\CSC8508\ThirdParty\EOS'
+_The installation should look like '..\CSC8508\ThirdParty\EOS'_
 
 Run CMAKE
 Open the Project
