@@ -17,5 +17,6 @@ The EOS service set up on the group's account is initialised and linked through 
 
 # Lobby Creation Class
 # Lobby Search Class
+> Errors related to attribute-based searches have been highlighted by other programmers, with no solutions identified and no bugs resolved, making it difficult to show all available lobbies
 # Lobby Interaction Class
 # IP transmission Class
