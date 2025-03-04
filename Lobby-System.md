@@ -26,4 +26,11 @@ Once created, the EOS_HLobbyModification handle can be paired with attribute dat
 # Lobby Search Class
 > Errors related to attribute-based searches have been highlighted by other programmers, with no solutions identified and no bugs resolved, making it difficult to show all available lobbies
 # Lobby Interaction Class
+The interaction class includes the ability to join and leave lobbies.
+
+## Joining Lobbies
+The user can join a lobby by making use of the handle set up in the lobby search class. Using EOS_Lobby_JoinLobbyOptions with this handle will allow the user to join the lobby, given that it is not full.
+
+## Leaving Lobbies
+As the user can only exist in one lobby at a time, and since the user's details persist after closing the program, leaving lobbies is important. EOS_Lobby_LeaveLobbyOptions uses the user's Id as well as the Lobby's Id to remove them from that lobby.
 # IP transmission Class
