@@ -41,4 +41,6 @@ To enable the users to communicate with each other through Enet, their IP addres
 
 ## Sending Packets
 Packets are sent using a specified socket and various EOS_P2P_SendPacketOptions. The IP address of the user is formatted correctly in 4 bytes, and sent to the recipient using their identifier.
+
 ## Receiving Packets
+The packet with the IP address is then received on the other user's end, is converted into a valid IP, then printed in the console.
