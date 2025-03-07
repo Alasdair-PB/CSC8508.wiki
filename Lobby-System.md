@@ -33,4 +33,6 @@ The user can join a lobby by making use of the handle set up in the lobby search
 
 ## Leaving Lobbies
 As the user can only exist in one lobby at a time, and since the user's details persist after closing the program, leaving lobbies is important. EOS_Lobby_LeaveLobbyOptions uses the user's Id as well as the Lobby's Id to remove them from that lobby.
+
 # IP transmission Class
+> IP transmission needed due to EOS using identifiers rather than IP addresses for sending and receiving packets 
