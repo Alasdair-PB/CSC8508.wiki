@@ -36,3 +36,6 @@ As the user can only exist in one lobby at a time, and since the user's details 
 
 # IP transmission Class
 > IP transmission needed due to EOS using identifiers rather than IP addresses for sending and receiving packets 
+
+## Sending Packets
+## Receiving Packets
