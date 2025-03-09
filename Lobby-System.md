@@ -18,6 +18,7 @@ The EOS service set up on the group's account is initialised and linked through 
 ## Functions
 
 **Start EOS**
+
 Initialises the project and uses EOS_Platform_Create to link the code to the Epic Online services lobby.
 
 **Login Anonymous**
