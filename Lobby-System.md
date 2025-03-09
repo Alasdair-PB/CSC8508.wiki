@@ -22,6 +22,7 @@ The EOS service set up on the group's account is initialised and linked through 
 Initialises the project and uses EOS_Platform_Create to link the code to the Epic Online services lobby.
 
 **Login Anonymous**
+Uses EOS_Auth_Login to log the user to login and authenticate themselves, which also provides them with an ID.
 
 # Lobby Creation Class
 The user can create a lobby through using the EOS_Lobby_CreateLobbyOptions handle. This determines the characteristics of the lobby, such as:
