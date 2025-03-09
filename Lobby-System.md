@@ -17,12 +17,29 @@ The EOS service set up on the group's account is initialised and linked through 
 
 ## Functions
 
-**Start EOS**
+**StartEOS()**
 
 Initialises the project and uses EOS_Platform_Create to link the code to the Epic Online services lobby.
 
-**Login Anonymous**
-Uses EOS_Auth_Login to log the user to login and authenticate themselves, which also provides them with an ID.
+**LoginAnonymous()**
+
+Uses EOS_Auth_Login to set up an authentication handle which will allow the user to eventually log in.
+
+**OnAuthLoginConnect()**
+
+Handles the completion of the anonymous login. It retrieves an authentication token which can then be used to log the user in.
+
+**OnConnectLoginComplete()**
+
+Handles the completion of the EOS connect login by providing a valid user ID.
+
+**GetPlatformHandle()**
+
+Returns the EOS platform handle.
+
+**GetLocalUserID()**
+
+Returns the local user ID.
 
 # Lobby Creation Class
 The user can create a lobby through using the EOS_Lobby_CreateLobbyOptions handle. This determines the characteristics of the lobby, such as:
