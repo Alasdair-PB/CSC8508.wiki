@@ -63,6 +63,10 @@ Callback function that edits the newly made lobby to provide it with an attribut
 
 Callback function to show if lobby was successfully updated or not.
 
+### **GetLobbyHandle()**
+
+Returns the lobby handle.
+
 # Lobby Search Class
 > Errors related to attribute-based searches have been highlighted by other programmers, with no solutions identified and no bugs resolved, making it difficult to show all available lobbies
 # Lobby Interaction Class
