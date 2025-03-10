@@ -139,3 +139,15 @@ Packets are sent using a specified socket and various EOS_P2P_SendPacketOptions.
 
 ## Receiving Packets
 The packet with the IP address is then received on the other user's end, is converted into a valid IP, then printed in the console.
+
+## Functions
+
+### **SendPacket()**
+
+Sends the current IP address to the specified EOS user ID.
+
+## Functions
+
+### **ReceivePacket()**
+
+The user receives the packet from the sent user, which is then printed.
