@@ -49,6 +49,20 @@ The user can create a lobby through using the EOS_Lobby_CreateLobbyOptions handl
 
 Once created, the EOS_HLobbyModification handle can be paired with attribute data to update the lobby and give it a value that will be used to locate it within a query of all the lobbies.
 
+## Functions
+
+### **CreateLobby()**
+
+Creates lobby and makes the current user the owner.
+
+### **OnLobbyCreated()**
+
+Callback function that edits the newly made lobby to provide it with an attribute that potentially be searched for when searching for lobbies.
+
+### **OnLobbyUpdated()**
+
+Callback function to show if lobby was successfully updated or not.
+
 # Lobby Search Class
 > Errors related to attribute-based searches have been highlighted by other programmers, with no solutions identified and no bugs resolved, making it difficult to show all available lobbies
 # Lobby Interaction Class
