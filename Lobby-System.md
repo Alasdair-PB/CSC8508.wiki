@@ -149,8 +149,6 @@ The packet with the IP address is then received on the other user's end, is conv
 
 Sends the current IP address to the specified EOS user ID.
 
-## Functions
-
 ### **ReceivePacket()**
 
 The user receives the packet from the sent user, which is then printed.
