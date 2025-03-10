@@ -125,6 +125,10 @@ Leaves the lobby that the user is currently in.
 
 Callback function to determine if the leave was successful or not.
 
+### **FetchLobbyMembers()**
+
+Returns all the IDs of the other lobby members, important for transferring IPs and ports for Enet transmission.
+
 # IP transmission Class
 To enable the users to communicate with each other through Enet, their IP addressed need to be provided to each other. This is done through EOS' P2P packet switching system.
 
