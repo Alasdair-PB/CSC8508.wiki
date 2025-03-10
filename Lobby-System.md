@@ -107,6 +107,24 @@ The user can join a lobby by making use of the handle set up in the lobby search
 ## Leaving Lobbies
 As the user can only exist in one lobby at a time, and since the user's details persist after closing the program, leaving lobbies is important. EOS_Lobby_LeaveLobbyOptions uses the user's Id as well as the Lobby's Id to remove them from that lobby.
 
+## Functions
+
+### **JoinLobby()**
+
+The user joins the lobby they found using the lobby search handles.
+
+### **OnJoinLobbyComplete()**
+
+Callback function to determine if join was successful or not.
+
+### **LeaveLobby()**
+
+Leaves the lobby that the user is currently in.
+
+### **OnLeaveLobbyComplete()**
+
+Callback function to determine if the leave was successful or not.
+
 # IP transmission Class
 To enable the users to communicate with each other through Enet, their IP addressed need to be provided to each other. This is done through EOS' P2P packet switching system.
 
