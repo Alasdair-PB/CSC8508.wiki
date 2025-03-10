@@ -11,6 +11,7 @@ _The installation location should look like '..\CSC8508\ThirdParty\EOS'_
 5. If there is an issue with EOSSDK-Win32-Shipping.dll and EOSSDK-Win64-Shipping.dll being vacant, move them from the bin in the EOS SDK and but them in the main project's bin 
 
 Run CMAKE
+
 Open the Project
 
 # Initialisation class
