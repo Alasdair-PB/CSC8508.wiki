@@ -21,7 +21,8 @@ Trying to install Opus with CMake is bit of a minefield so creating the batch (.
 2. double click opus_install.bat (do not move the file from the main directory)
 3. Open the third party and verify the contents of the Opus Libraries
 > A directory named 'opus_install' should contain the necessary libraries for building the project
-> the ither 'opus' directory contains the source code for Opus which may need to be modified for certain builds (eg PS5 build)
+
+> the other 'opus' directory contains the source code for Opus which may need to be modified for certain builds (eg PS5 build)
 
 # Audio Engine Class
 
