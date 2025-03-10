@@ -14,6 +14,15 @@ Note: You will need the AudioEngine branch or main once the Audio Engine has suc
 7. Re-run CMAKE
 8. Open the Project
 
+# Opus Installation Guide
+Trying to install Opus with CMake is bit of a minefield so creating the batch (.bat) file you see in the main directory is the best method I could come up with.
+
+1. Pull the must up-to-date branch containing the Opus/VOIP source code
+2. double click opus_install.bat (do not move the file from the main directory)
+3. Open the third party and verify the contents of the Opus Libraries
+> A directory named 'opus_install' should contain the necessary libraries for building the project
+> the ither 'opus' directory contains the source code for Opus which may need to be modified for certain builds (eg PS5 build)
+
 # Audio Engine Class
 
 The Audio Engine is fairly basic in purpose. It acts as the interface with the FMOD API, and is mainly interacted with by the Audio Components.
