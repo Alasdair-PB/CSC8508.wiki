@@ -68,7 +68,36 @@ Callback function to show if lobby was successfully updated or not.
 Returns the lobby handle.
 
 # Lobby Search Class
+Class that enables the user to use a lobby ID to search for an active lobby.
+
 > Errors related to attribute-based searches have been highlighted by other programmers, with no solutions identified and no bugs resolved, making it difficult to show all available lobbies
+
+## Functions
+
+### **CreateLobbySearch()**
+
+Gets a target lobby ID from the user and searches the organisation to find a lobby with a matching ID.
+
+### **OnFindLobbiesComplete()**
+
+Gets the data from the lobby search and outputs all important data about the lobby:
+- Lobby ID
+- Max players
+- Owner ID
+- Player IDs
+
+### **GetLobbySearchHandle()**
+
+Returns the lobby search handle
+
+### **GetLobbyDetailsHandle()**
+
+Returns the lobby details handle.
+
+### **GetLobbyMemberIds()**
+
+Returns all the ids of the members in the current lobby.
+
 # Lobby Interaction Class
 The interaction class includes the ability to join and leave lobbies.
 
