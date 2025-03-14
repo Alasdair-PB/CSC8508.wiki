@@ -15,14 +15,10 @@ Note: You will need the AudioEngine branch or main once the Audio Engine has suc
 8. Open the Project
 
 # Opus Installation Guide
-Trying to install Opus with CMake is bit of a minefield so creating the batch (.bat) file you see in the main directory is the best method I could come up with.
-
-1. Pull the must up-to-date branch containing the Opus/VOIP source code
-2. double click opus_install.bat (do not move the file from the main directory)
-3. Open the third party and verify the contents of the Opus Libraries
-> A directory named 'opus_install' should contain the necessary libraries for building the project
-
-> the other 'opus' directory contains the source code for Opus which may need to be modified for certain builds (eg PS5 build)
+The opus libraries should now be cloned and built upon building the project in VS.
+**The Only Requirement:** is to have GIT installed (just GitHub desktop will not suffice)
+> If you already have GitHub desktop, going to repository->open in command prompt and following the steps is an easy way to install git
+> The choices you make during the installation do not appear to matter for the purposes of installing opus but you may want to tailor this if you plan on using Git bash in the future.
 
 # Audio Engine Class
 
