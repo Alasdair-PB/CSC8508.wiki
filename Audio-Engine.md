@@ -18,6 +18,7 @@ Note: You will need the AudioEngine branch or main once the Audio Engine has suc
 The opus libraries should now be cloned and built upon building the project in VS.
 **The Only Requirement:** is to have GIT installed (just GitHub desktop will not suffice)
 > If you already have GitHub desktop, going to repository->open in command prompt and following the steps is an easy way to install git
+
 > The choices you make during the installation do not appear to matter for the purposes of installing opus but you may want to tailor this if you plan on using Git bash in the future.
 
 # Audio Engine Class
